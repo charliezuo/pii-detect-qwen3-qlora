@@ -1,0 +1,25 @@
+{
+  "frozen_test_complete": true,
+  "total_messages": 380,
+  "suites": {
+    "hf_test": {
+      "expected": 200,
+      "verified": 200,
+      "text_hashes_match": true
+    },
+    "canadian_synthetic_test": {
+      "expected": 160,
+      "verified": 160,
+      "text_hashes_match": true
+    },
+    "authored_challenge": {
+      "expected": 20,
+      "verified": 20,
+      "text_hashes_match": true
+    }
+  },
+  "prepared_data_hash_matches_run_audit": true,
+  "source_adapter_sha256": "d8d3015169f2f31a3d8183d634b76b7812f2a7d48bc8224a0cd27ea5cb1167f3",
+  "converted_adapter_sha256": "0d4e4dc27e414f17b628b0535d9f4434a7f64917225775cdc31ae0ed8fd7b8b1",
+  "original_source_files_modified": false
+}

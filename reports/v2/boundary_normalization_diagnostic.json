@@ -1,0 +1,582 @@
+{
+  "hf_test": {
+    "messages_changed": 6,
+    "metrics": {
+      "messages": 200,
+      "pii_messages": 160,
+      "clean_messages": 40,
+      "entity_micro": {
+        "precision": 0.8295964125560538,
+        "recall": 0.6115702479338843,
+        "f1": 0.7040913415794482,
+        "tp": 370,
+        "fp": 76,
+        "fn": 235
+      },
+      "entity_miss_rate_after_redaction": 0.33884297520661155,
+      "pii_message_leak_rate": 0.38125,
+      "sensitive_character_leak_rate": 0.2571001494768311,
+      "unnecessary_character_redaction_rate": 0.005640327688643442,
+      "clean_message_false_alarm_rate": 0.075,
+      "valid_json_rate": 0.98,
+      "valid_schema_rate": 0.94,
+      "needs_review_rate": 0.06,
+      "generation_truncation_rate": 0.015,
+      "exact_message_match_rate": 0.61,
+      "latency_median_s": 21.43339605006622,
+      "latency_p95_s": 67.98660631004603,
+      "totals": {
+        "tp": 370,
+        "fp": 76,
+        "fn": 235,
+        "gold_entities": 605,
+        "missed_entities_after_redaction": 205,
+        "sensitive_chars": 8028,
+        "leaked_chars": 2064,
+        "non_sensitive_chars": 76414,
+        "unnecessary_redacted_chars": 431
+      },
+      "per_entity": {
+        "PERSON": {
+          "tp": 82,
+          "fp": 38,
+          "fn": 71,
+          "support": 153,
+          "redaction_misses": 60,
+          "precision": 0.6833333333333333,
+          "recall": 0.5359477124183006,
+          "f1": 0.6007326007326007,
+          "redaction_miss_rate": 0.39215686274509803
+        },
+        "EMAIL": {
+          "tp": 127,
+          "fp": 3,
+          "fn": 19,
+          "support": 146,
+          "redaction_misses": 19,
+          "precision": 0.9769230769230769,
+          "recall": 0.8698630136986302,
+          "f1": 0.9202898550724637,
+          "redaction_miss_rate": 0.13013698630136986
+        },
+        "ADDRESS": {
+          "tp": 58,
+          "fp": 28,
+          "fn": 101,
+          "support": 159,
+          "redaction_misses": 83,
+          "precision": 0.6744186046511628,
+          "recall": 0.36477987421383645,
+          "f1": 0.47346938775510206,
+          "redaction_miss_rate": 0.5220125786163522
+        },
+        "SIN": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "support": 0,
+          "redaction_misses": 0,
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "redaction_miss_rate": null
+        },
+        "DRIVER_LICENSE": {
+          "tp": 103,
+          "fp": 6,
+          "fn": 44,
+          "support": 147,
+          "redaction_misses": 43,
+          "precision": 0.944954128440367,
+          "recall": 0.7006802721088435,
+          "f1": 0.8046875,
+          "redaction_miss_rate": 0.2925170068027211
+        }
+      },
+      "validation_error_counts": {
+        "invalid_json": 4,
+        "hallucinated_substring": 7,
+        "duplicate_entity": 1
+      },
+      "valid_outputs_only_diagnostic": {
+        "messages": 188,
+        "pii_messages": 148,
+        "clean_messages": 40,
+        "entity_micro": {
+          "precision": 0.8295964125560538,
+          "recall": 0.7474747474747475,
+          "f1": 0.7863974495217854,
+          "tp": 370,
+          "fp": 76,
+          "fn": 125
+        },
+        "entity_miss_rate_after_redaction": 0.1919191919191919,
+        "pii_message_leak_rate": 0.3310810810810811,
+        "sensitive_character_leak_rate": 0.13414634146341464,
+        "unnecessary_character_redaction_rate": 0.005929696636169774,
+        "clean_message_false_alarm_rate": 0.075,
+        "valid_json_rate": 1.0,
+        "valid_schema_rate": 1.0,
+        "needs_review_rate": 0.0,
+        "generation_truncation_rate": 0.0,
+        "exact_message_match_rate": 0.648936170212766,
+        "latency_median_s": 20.69996114994865,
+        "latency_p95_s": 60.6174414050067,
+        "totals": {
+          "tp": 370,
+          "fp": 76,
+          "fn": 125,
+          "gold_entities": 495,
+          "missed_entities_after_redaction": 95,
+          "sensitive_chars": 6888,
+          "leaked_chars": 924,
+          "non_sensitive_chars": 72685,
+          "unnecessary_redacted_chars": 431
+        },
+        "per_entity": {
+          "PERSON": {
+            "tp": 82,
+            "fp": 38,
+            "fn": 33,
+            "support": 115,
+            "redaction_misses": 22,
+            "precision": 0.6833333333333333,
+            "recall": 0.7130434782608696,
+            "f1": 0.6978723404255319,
+            "redaction_miss_rate": 0.19130434782608696
+          },
+          "EMAIL": {
+            "tp": 127,
+            "fp": 3,
+            "fn": 3,
+            "support": 130,
+            "redaction_misses": 3,
+            "precision": 0.9769230769230769,
+            "recall": 0.9769230769230769,
+            "f1": 0.9769230769230769,
+            "redaction_miss_rate": 0.023076923076923078
+          },
+          "ADDRESS": {
+            "tp": 58,
+            "fp": 28,
+            "fn": 52,
+            "support": 110,
+            "redaction_misses": 34,
+            "precision": 0.6744186046511628,
+            "recall": 0.5272727272727272,
+            "f1": 0.5918367346938775,
+            "redaction_miss_rate": 0.3090909090909091
+          },
+          "SIN": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "support": 0,
+            "redaction_misses": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0,
+            "redaction_miss_rate": null
+          },
+          "DRIVER_LICENSE": {
+            "tp": 103,
+            "fp": 6,
+            "fn": 37,
+            "support": 140,
+            "redaction_misses": 36,
+            "precision": 0.944954128440367,
+            "recall": 0.7357142857142858,
+            "f1": 0.8273092369477911,
+            "redaction_miss_rate": 0.2571428571428571
+          }
+        }
+      },
+      "diagnostic_note": "Valid-output-only scores exclude failed messages; they are not headline performance. All-message metrics above retain every failure."
+    },
+    "note": "Supplementary application postprocessing: merge adjacent PERSON/ADDRESS components using the same rule as gold preparation. Not raw model accuracy. Invalid outputs remain invalid."
+  },
+  "canadian_synthetic_test": {
+    "messages_changed": 6,
+    "metrics": {
+      "messages": 160,
+      "pii_messages": 140,
+      "clean_messages": 20,
+      "entity_micro": {
+        "precision": 1.0,
+        "recall": 0.8633333333333333,
+        "f1": 0.9266547406082289,
+        "tp": 259,
+        "fp": 0,
+        "fn": 41
+      },
+      "entity_miss_rate_after_redaction": 0.13666666666666666,
+      "pii_message_leak_rate": 0.15,
+      "sensitive_character_leak_rate": 0.08585858585858586,
+      "unnecessary_character_redaction_rate": 0.0,
+      "clean_message_false_alarm_rate": 0.0,
+      "valid_json_rate": 1.0,
+      "valid_schema_rate": 1.0,
+      "needs_review_rate": 0.0,
+      "generation_truncation_rate": 0.0,
+      "exact_message_match_rate": 0.86875,
+      "latency_median_s": 12.419144800049253,
+      "latency_p95_s": 38.84332938499282,
+      "totals": {
+        "tp": 259,
+        "fp": 0,
+        "fn": 41,
+        "gold_entities": 300,
+        "missed_entities_after_redaction": 41,
+        "sensitive_chars": 4950,
+        "leaked_chars": 425,
+        "non_sensitive_chars": 9460,
+        "unnecessary_redacted_chars": 0
+      },
+      "per_entity": {
+        "PERSON": {
+          "tp": 60,
+          "fp": 0,
+          "fn": 0,
+          "support": 60,
+          "redaction_misses": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "redaction_miss_rate": 0.0
+        },
+        "EMAIL": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "support": 40,
+          "redaction_misses": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "redaction_miss_rate": 0.0
+        },
+        "ADDRESS": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "support": 40,
+          "redaction_misses": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "redaction_miss_rate": 0.0
+        },
+        "SIN": {
+          "tp": 79,
+          "fp": 0,
+          "fn": 41,
+          "support": 120,
+          "redaction_misses": 41,
+          "precision": 1.0,
+          "recall": 0.6583333333333333,
+          "f1": 0.7939698492462312,
+          "redaction_miss_rate": 0.3416666666666667
+        },
+        "DRIVER_LICENSE": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "support": 40,
+          "redaction_misses": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "redaction_miss_rate": 0.0
+        }
+      },
+      "validation_error_counts": {},
+      "valid_outputs_only_diagnostic": {
+        "messages": 160,
+        "pii_messages": 140,
+        "clean_messages": 20,
+        "entity_micro": {
+          "precision": 1.0,
+          "recall": 0.8633333333333333,
+          "f1": 0.9266547406082289,
+          "tp": 259,
+          "fp": 0,
+          "fn": 41
+        },
+        "entity_miss_rate_after_redaction": 0.13666666666666666,
+        "pii_message_leak_rate": 0.15,
+        "sensitive_character_leak_rate": 0.08585858585858586,
+        "unnecessary_character_redaction_rate": 0.0,
+        "clean_message_false_alarm_rate": 0.0,
+        "valid_json_rate": 1.0,
+        "valid_schema_rate": 1.0,
+        "needs_review_rate": 0.0,
+        "generation_truncation_rate": 0.0,
+        "exact_message_match_rate": 0.86875,
+        "latency_median_s": 12.419144800049253,
+        "latency_p95_s": 38.84332938499282,
+        "totals": {
+          "tp": 259,
+          "fp": 0,
+          "fn": 41,
+          "gold_entities": 300,
+          "missed_entities_after_redaction": 41,
+          "sensitive_chars": 4950,
+          "leaked_chars": 425,
+          "non_sensitive_chars": 9460,
+          "unnecessary_redacted_chars": 0
+        },
+        "per_entity": {
+          "PERSON": {
+            "tp": 60,
+            "fp": 0,
+            "fn": 0,
+            "support": 60,
+            "redaction_misses": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "redaction_miss_rate": 0.0
+          },
+          "EMAIL": {
+            "tp": 40,
+            "fp": 0,
+            "fn": 0,
+            "support": 40,
+            "redaction_misses": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "redaction_miss_rate": 0.0
+          },
+          "ADDRESS": {
+            "tp": 40,
+            "fp": 0,
+            "fn": 0,
+            "support": 40,
+            "redaction_misses": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "redaction_miss_rate": 0.0
+          },
+          "SIN": {
+            "tp": 79,
+            "fp": 0,
+            "fn": 41,
+            "support": 120,
+            "redaction_misses": 41,
+            "precision": 1.0,
+            "recall": 0.6583333333333333,
+            "f1": 0.7939698492462312,
+            "redaction_miss_rate": 0.3416666666666667
+          },
+          "DRIVER_LICENSE": {
+            "tp": 40,
+            "fp": 0,
+            "fn": 0,
+            "support": 40,
+            "redaction_misses": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "redaction_miss_rate": 0.0
+          }
+        }
+      },
+      "diagnostic_note": "Valid-output-only scores exclude failed messages; they are not headline performance. All-message metrics above retain every failure."
+    },
+    "note": "Supplementary application postprocessing: merge adjacent PERSON/ADDRESS components using the same rule as gold preparation. Not raw model accuracy. Invalid outputs remain invalid."
+  },
+  "authored_challenge": {
+    "messages_changed": 1,
+    "metrics": {
+      "messages": 20,
+      "pii_messages": 13,
+      "clean_messages": 7,
+      "entity_micro": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 16,
+        "fp": 0,
+        "fn": 0
+      },
+      "entity_miss_rate_after_redaction": 0.0,
+      "pii_message_leak_rate": 0.0,
+      "sensitive_character_leak_rate": 0.0,
+      "unnecessary_character_redaction_rate": 0.0,
+      "clean_message_false_alarm_rate": 0.0,
+      "valid_json_rate": 1.0,
+      "valid_schema_rate": 1.0,
+      "needs_review_rate": 0.0,
+      "generation_truncation_rate": 0.0,
+      "exact_message_match_rate": 1.0,
+      "latency_median_s": 5.946640300040599,
+      "latency_p95_s": 9.218889840046177,
+      "totals": {
+        "tp": 16,
+        "fp": 0,
+        "fn": 0,
+        "gold_entities": 16,
+        "missed_entities_after_redaction": 0,
+        "sensitive_chars": 227,
+        "leaked_chars": 0,
+        "non_sensitive_chars": 805,
+        "unnecessary_redacted_chars": 0
+      },
+      "per_entity": {
+        "PERSON": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "support": 2,
+          "redaction_misses": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "redaction_miss_rate": 0.0
+        },
+        "EMAIL": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "support": 4,
+          "redaction_misses": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "redaction_miss_rate": 0.0
+        },
+        "ADDRESS": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "support": 1,
+          "redaction_misses": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "redaction_miss_rate": 0.0
+        },
+        "SIN": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "support": 7,
+          "redaction_misses": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "redaction_miss_rate": 0.0
+        },
+        "DRIVER_LICENSE": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "support": 2,
+          "redaction_misses": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "redaction_miss_rate": 0.0
+        }
+      },
+      "validation_error_counts": {},
+      "valid_outputs_only_diagnostic": {
+        "messages": 20,
+        "pii_messages": 13,
+        "clean_messages": 7,
+        "entity_micro": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 16,
+          "fp": 0,
+          "fn": 0
+        },
+        "entity_miss_rate_after_redaction": 0.0,
+        "pii_message_leak_rate": 0.0,
+        "sensitive_character_leak_rate": 0.0,
+        "unnecessary_character_redaction_rate": 0.0,
+        "clean_message_false_alarm_rate": 0.0,
+        "valid_json_rate": 1.0,
+        "valid_schema_rate": 1.0,
+        "needs_review_rate": 0.0,
+        "generation_truncation_rate": 0.0,
+        "exact_message_match_rate": 1.0,
+        "latency_median_s": 5.946640300040599,
+        "latency_p95_s": 9.218889840046177,
+        "totals": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0,
+          "gold_entities": 16,
+          "missed_entities_after_redaction": 0,
+          "sensitive_chars": 227,
+          "leaked_chars": 0,
+          "non_sensitive_chars": 805,
+          "unnecessary_redacted_chars": 0
+        },
+        "per_entity": {
+          "PERSON": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "support": 2,
+            "redaction_misses": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "redaction_miss_rate": 0.0
+          },
+          "EMAIL": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "support": 4,
+            "redaction_misses": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "redaction_miss_rate": 0.0
+          },
+          "ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1,
+            "redaction_misses": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "redaction_miss_rate": 0.0
+          },
+          "SIN": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 0,
+            "support": 7,
+            "redaction_misses": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "redaction_miss_rate": 0.0
+          },
+          "DRIVER_LICENSE": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "support": 2,
+            "redaction_misses": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "redaction_miss_rate": 0.0
+          }
+        }
+      },
+      "diagnostic_note": "Valid-output-only scores exclude failed messages; they are not headline performance. All-message metrics above retain every failure."
+    },
+    "note": "Supplementary application postprocessing: merge adjacent PERSON/ADDRESS components using the same rule as gold preparation. Not raw model accuracy. Invalid outputs remain invalid."
+  }
+}

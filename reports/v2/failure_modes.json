@@ -1,0 +1,45 @@
+{
+  "hf_test": {
+    "counts": {
+      "invalid_outputs": 12,
+      "empty_valid_output_with_gold_pii": 12,
+      "generation_truncated": 3,
+      "gold_entities_not_fully_masked": 213,
+      "misses_leaking_only_whitespace": 7,
+      "misses_leaking_nonwhitespace": 206,
+      "misses_with_no_overlap_from_any_prediction": 193
+    },
+    "validation_errors": {
+      "invalid_json": 4,
+      "hallucinated_substring": 7,
+      "duplicate_entity": 1
+    },
+    "note": "Descriptive counts, not mutually exclusive categories. Invalid outputs receive no masking credit. Whitespace-only misses distinguish separator gaps from exposed nonwhitespace content; both remain failures in the primary metric."
+  },
+  "canadian_synthetic_test": {
+    "counts": {
+      "invalid_outputs": 0,
+      "empty_valid_output_with_gold_pii": 20,
+      "generation_truncated": 0,
+      "gold_entities_not_fully_masked": 47,
+      "misses_leaking_only_whitespace": 6,
+      "misses_leaking_nonwhitespace": 41,
+      "misses_with_no_overlap_from_any_prediction": 41
+    },
+    "validation_errors": {},
+    "note": "Descriptive counts, not mutually exclusive categories. Invalid outputs receive no masking credit. Whitespace-only misses distinguish separator gaps from exposed nonwhitespace content; both remain failures in the primary metric."
+  },
+  "authored_challenge": {
+    "counts": {
+      "invalid_outputs": 0,
+      "empty_valid_output_with_gold_pii": 0,
+      "generation_truncated": 0,
+      "gold_entities_not_fully_masked": 1,
+      "misses_leaking_only_whitespace": 1,
+      "misses_leaking_nonwhitespace": 0,
+      "misses_with_no_overlap_from_any_prediction": 0
+    },
+    "validation_errors": {},
+    "note": "Descriptive counts, not mutually exclusive categories. Invalid outputs receive no masking credit. Whitespace-only misses distinguish separator gaps from exposed nonwhitespace content; both remain failures in the primary metric."
+  }
+}

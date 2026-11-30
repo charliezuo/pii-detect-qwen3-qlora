@@ -1,0 +1,33 @@
+{
+  "baseline_hf_test": {
+    "messages": 200,
+    "differing_fields": [],
+    "exact_report_match": true
+  },
+  "baseline_canadian_synthetic_test": {
+    "messages": 160,
+    "differing_fields": [],
+    "exact_report_match": true
+  },
+  "baseline_authored_challenge": {
+    "messages": 20,
+    "differing_fields": [],
+    "exact_report_match": true
+  },
+  "regex_hf_test": {
+    "messages": 200,
+    "differing_fields": [],
+    "exact_report_match": true
+  },
+  "regex_canadian_synthetic_test": {
+    "messages": 160,
+    "differing_fields": [],
+    "exact_report_match": true
+  },
+  "regex_authored_challenge": {
+    "messages": 20,
+    "differing_fields": [],
+    "exact_report_match": true
+  },
+  "synthetic_test_template_families": 8
+}

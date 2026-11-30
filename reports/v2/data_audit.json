@@ -1,0 +1,203 @@
+{
+  "counts": {
+    "raw_rows": 37854,
+    "annotation_or_schema_rejected": 218,
+    "retained_english_rows": 37636
+  },
+  "raw_label_counts": {
+    "USERNAME": 13901,
+    "TIME": 18442,
+    "DATE": 8482,
+    "LASTNAME1": 11482,
+    "LASTNAME2": 2909,
+    "EMAIL": 12371,
+    "SOCIALNUMBER": 12153,
+    "IDCARD": 12265,
+    "COUNTRY": 7440,
+    "BUILDING": 9326,
+    "STREET": 9269,
+    "CITY": 9674,
+    "STATE": 9592,
+    "POSTCODE": 9365,
+    "PASS": 7257,
+    "PASSPORT": 11444,
+    "TEL": 9309,
+    "DRIVERLICENSE": 11118,
+    "BOD": 10778,
+    "SEX": 9506,
+    "IP": 10311,
+    "SECADDRESS": 3976,
+    "LASTNAME3": 934,
+    "GIVENNAME1": 9914,
+    "GIVENNAME2": 2641,
+    "TITLE": 9486,
+    "GEOCOORD": 919,
+    "CARDISSUER": 6
+  },
+  "mapping": {
+    "GIVENNAME1": "PERSON",
+    "GIVENNAME2": "PERSON",
+    "LASTNAME1": "PERSON",
+    "LASTNAME2": "PERSON",
+    "LASTNAME3": "PERSON",
+    "EMAIL": "EMAIL",
+    "STREET": "ADDRESS",
+    "BUILDING": "ADDRESS",
+    "SECADDRESS": "ADDRESS",
+    "CITY": "ADDRESS",
+    "STATE": "ADDRESS",
+    "POSTCODE": "ADDRESS",
+    "DRIVERLICENSE": "DRIVER_LICENSE"
+  },
+  "unmapped_labels": [
+    "BOD",
+    "CARDISSUER",
+    "COUNTRY",
+    "DATE",
+    "GEOCOORD",
+    "IDCARD",
+    "IP",
+    "PASS",
+    "PASSPORT",
+    "SEX",
+    "SOCIALNUMBER",
+    "TEL",
+    "TIME",
+    "TITLE",
+    "USERNAME"
+  ],
+  "files": [
+    "data/train/1english_openpii_30k.jsonl",
+    "data/validation/1english_openpii_8k.jsonl"
+  ],
+  "sin_note": "No generic SOCIALNUMBER annotations mapped to SIN. SIN comes from synthetic_canadian only.",
+  "split_note": "Original HF splits combined and regrouped by masked template into deterministic 80/10/10 buckets.",
+  "length_rejections": {},
+  "near_template_rejections": {
+    "dev": 2,
+    "train": 12,
+    "jaccard_threshold": 0.85
+  },
+  "near_duplicate_limit": "Five-word lexical shingles are a heuristic, not a semantic leakage guarantee.",
+  "prepared_data_sha256": "107db5dda47a95296751a2b161a6a5eee50b0a551f625884dfa88b897b7bfd37",
+  "split_coverage": {
+    "train": {
+      "messages": 1480,
+      "clean_messages": 320,
+      "entities": {
+        "PERSON": 821,
+        "EMAIL": 778,
+        "ADDRESS": 1014,
+        "SIN": 320,
+        "DRIVER_LICENSE": 777
+      }
+    },
+    "dev": {
+      "messages": 240,
+      "clean_messages": 45,
+      "entities": {
+        "PERSON": 139,
+        "EMAIL": 120,
+        "ADDRESS": 157,
+        "SIN": 60,
+        "DRIVER_LICENSE": 122
+      }
+    },
+    "test": {
+      "messages": 360,
+      "clean_messages": 60,
+      "entities": {
+        "PERSON": 213,
+        "EMAIL": 186,
+        "ADDRESS": 199,
+        "SIN": 120,
+        "DRIVER_LICENSE": 187
+      }
+    },
+    "challenge": {
+      "messages": 20,
+      "clean_messages": 7,
+      "entities": {
+        "PERSON": 2,
+        "EMAIL": 4,
+        "ADDRESS": 1,
+        "SIN": 7,
+        "DRIVER_LICENSE": 2
+      }
+    }
+  },
+  "gold_text_roundtrip": {
+    "train": {
+      "entity_micro": {
+        "precision": 0.9901254336802775,
+        "recall": 1.0,
+        "f1": 0.9950382191229717,
+        "tp": 3710,
+        "fp": 37,
+        "fn": 0
+      },
+      "valid_schema_rate": 1.0,
+      "note": "Oracle target text through the application parser; extra substring matches can lower precision even with perfect target JSON."
+    },
+    "dev": {
+      "entity_micro": {
+        "precision": 0.9933554817275747,
+        "recall": 1.0,
+        "f1": 0.9966666666666667,
+        "tp": 598,
+        "fp": 4,
+        "fn": 0
+      },
+      "valid_schema_rate": 1.0,
+      "note": "Oracle target text through the application parser; extra substring matches can lower precision even with perfect target JSON."
+    },
+    "test": {
+      "entity_micro": {
+        "precision": 0.9977949283351709,
+        "recall": 1.0,
+        "f1": 0.9988962472406181,
+        "tp": 905,
+        "fp": 2,
+        "fn": 0
+      },
+      "valid_schema_rate": 1.0,
+      "note": "Oracle target text through the application parser; extra substring matches can lower precision even with perfect target JSON."
+    },
+    "challenge": {
+      "entity_micro": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 16,
+        "fp": 0,
+        "fn": 0
+      },
+      "valid_schema_rate": 1.0,
+      "note": "Oracle target text through the application parser; extra substring matches can lower precision even with perfect target JSON."
+    }
+  },
+  "test_coverage_by_source": {
+    "hf_english": {
+      "messages": 200,
+      "clean_messages": 40,
+      "entities": {
+        "PERSON": 153,
+        "EMAIL": 146,
+        "ADDRESS": 159,
+        "SIN": 0,
+        "DRIVER_LICENSE": 147
+      }
+    },
+    "synthetic_canadian": {
+      "messages": 160,
+      "clean_messages": 20,
+      "entities": {
+        "PERSON": 60,
+        "EMAIL": 40,
+        "ADDRESS": 40,
+        "SIN": 120,
+        "DRIVER_LICENSE": 40
+      }
+    }
+  }
+}

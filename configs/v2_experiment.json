@@ -1,0 +1,42 @@
+{
+  "run_id": "qwen3_pii_v2",
+  "configuration": {
+    "model_id": "Qwen/Qwen3-1.7B",
+    "dataset_id": "ai4privacy/pii-masking-300k",
+    "seed": 42,
+    "run_name": "qwen3_pii_v2",
+    "mode": "full",
+    "max_length": 1024,
+    "max_new_tokens": 512,
+    "hf_train": 1000,
+    "hf_dev": 150,
+    "hf_test": 200,
+    "synthetic_train": 480,
+    "synthetic_dev": 90,
+    "synthetic_test": 160,
+    "epochs": 2,
+    "max_steps": -1
+  },
+  "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "dataset_revision": "c8c77895a005822682b66ab547fc0422579bc1d3",
+  "policy_version": "english-five-entities-v1",
+  "policy_hash": "b64696e2f1d3d2336a6f90b00bfa983f51c5299c4480483b49f1c719a9d5118b",
+  "scientific_code_hash": "4edaf3ce5902a6518c2a9b66d3bda8e3ef14ca0c72dcb5288322f09e8eab06fd",
+  "training_environment": {
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "transformers": "4.57.1",
+      "peft": "0.17.1",
+      "accelerate": "1.10.1",
+      "bitsandbytes": "0.48.1",
+      "datasets": "4.3.0",
+      "huggingface-hub": "0.36.0"
+    },
+    "gpu": "Tesla T4",
+    "gpu_memory_gb": 14.56317138671875,
+    "cuda": "13.0",
+    "bf16_supported": false,
+    "bf16_including_emulation": true
+  },
+  "note": "Recorded v2 configuration. Select your own output_root. The cleaned notebook defaults to a new smoke run; full mode uses these sizes and decoding settings."
+}

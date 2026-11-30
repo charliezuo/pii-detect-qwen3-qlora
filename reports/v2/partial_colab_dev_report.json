@@ -1,0 +1,196 @@
+{
+  "completed_messages": 46,
+  "expected_messages": 240,
+  "complete": false,
+  "selection_note": "Saved ordered prefix; this incomplete subset is not a representative full-development estimate. The folder does not establish the cause of missing outputs.",
+  "metrics": {
+    "messages": 46,
+    "pii_messages": 31,
+    "clean_messages": 15,
+    "entity_micro": {
+      "precision": 0.890625,
+      "recall": 0.8636363636363636,
+      "f1": 0.8769230769230769,
+      "tp": 114,
+      "fp": 14,
+      "fn": 18
+    },
+    "entity_miss_rate_after_redaction": 0.12878787878787878,
+    "pii_message_leak_rate": 0.22580645161290322,
+    "sensitive_character_leak_rate": 0.09138533178114086,
+    "unnecessary_character_redaction_rate": 0.006422428236345359,
+    "clean_message_false_alarm_rate": 0.2,
+    "valid_json_rate": 1.0,
+    "valid_schema_rate": 0.9565217391304348,
+    "needs_review_rate": 0.043478260869565216,
+    "generation_truncation_rate": 0.0,
+    "exact_message_match_rate": 0.7391304347826086,
+    "latency_median_s": 3.9674504049999086,
+    "latency_p95_s": 15.048196196250274,
+    "totals": {
+      "tp": 114,
+      "fp": 14,
+      "fn": 18,
+      "gold_entities": 132,
+      "missed_entities_after_redaction": 17,
+      "sensitive_chars": 1718,
+      "leaked_chars": 157,
+      "non_sensitive_chars": 17906,
+      "unnecessary_redacted_chars": 115
+    },
+    "per_entity": {
+      "PERSON": {
+        "tp": 23,
+        "fp": 4,
+        "fn": 4,
+        "support": 27,
+        "redaction_misses": 3,
+        "precision": 0.8518518518518519,
+        "recall": 0.8518518518518519,
+        "f1": 0.8518518518518519,
+        "redaction_miss_rate": 0.1111111111111111
+      },
+      "EMAIL": {
+        "tp": 28,
+        "fp": 2,
+        "fn": 4,
+        "support": 32,
+        "redaction_misses": 4,
+        "precision": 0.9333333333333333,
+        "recall": 0.875,
+        "f1": 0.9032258064516129,
+        "redaction_miss_rate": 0.125
+      },
+      "ADDRESS": {
+        "tp": 37,
+        "fp": 4,
+        "fn": 9,
+        "support": 46,
+        "redaction_misses": 9,
+        "precision": 0.9024390243902439,
+        "recall": 0.8043478260869565,
+        "f1": 0.8505747126436781,
+        "redaction_miss_rate": 0.1956521739130435
+      },
+      "SIN": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "support": 0,
+        "redaction_misses": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "redaction_miss_rate": null
+      },
+      "DRIVER_LICENSE": {
+        "tp": 26,
+        "fp": 4,
+        "fn": 1,
+        "support": 27,
+        "redaction_misses": 1,
+        "precision": 0.8666666666666667,
+        "recall": 0.9629629629629629,
+        "f1": 0.9122807017543859,
+        "redaction_miss_rate": 0.037037037037037035
+      }
+    },
+    "validation_error_counts": {
+      "duplicate_entity": 2
+    },
+    "valid_outputs_only_diagnostic": {
+      "messages": 44,
+      "pii_messages": 29,
+      "clean_messages": 15,
+      "entity_micro": {
+        "precision": 0.890625,
+        "recall": 0.95,
+        "f1": 0.9193548387096774,
+        "tp": 114,
+        "fp": 14,
+        "fn": 6
+      },
+      "entity_miss_rate_after_redaction": 0.041666666666666664,
+      "pii_message_leak_rate": 0.1724137931034483,
+      "sensitive_character_leak_rate": 0.028019925280199254,
+      "unnecessary_character_redaction_rate": 0.006715720626021958,
+      "clean_message_false_alarm_rate": 0.2,
+      "valid_json_rate": 1.0,
+      "valid_schema_rate": 1.0,
+      "needs_review_rate": 0.0,
+      "generation_truncation_rate": 0.0,
+      "exact_message_match_rate": 0.7727272727272727,
+      "latency_median_s": 3.877908474999913,
+      "latency_p95_s": 15.11013553295038,
+      "totals": {
+        "tp": 114,
+        "fp": 14,
+        "fn": 6,
+        "gold_entities": 120,
+        "missed_entities_after_redaction": 5,
+        "sensitive_chars": 1606,
+        "leaked_chars": 45,
+        "non_sensitive_chars": 17124,
+        "unnecessary_redacted_chars": 115
+      },
+      "per_entity": {
+        "PERSON": {
+          "tp": 23,
+          "fp": 4,
+          "fn": 2,
+          "support": 25,
+          "redaction_misses": 1,
+          "precision": 0.8518518518518519,
+          "recall": 0.92,
+          "f1": 0.8846153846153846,
+          "redaction_miss_rate": 0.04
+        },
+        "EMAIL": {
+          "tp": 28,
+          "fp": 2,
+          "fn": 2,
+          "support": 30,
+          "redaction_misses": 2,
+          "precision": 0.9333333333333333,
+          "recall": 0.9333333333333333,
+          "f1": 0.9333333333333333,
+          "redaction_miss_rate": 0.06666666666666667
+        },
+        "ADDRESS": {
+          "tp": 37,
+          "fp": 4,
+          "fn": 2,
+          "support": 39,
+          "redaction_misses": 2,
+          "precision": 0.9024390243902439,
+          "recall": 0.9487179487179487,
+          "f1": 0.925,
+          "redaction_miss_rate": 0.05128205128205128
+        },
+        "SIN": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0,
+          "redaction_misses": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "redaction_miss_rate": null
+        },
+        "DRIVER_LICENSE": {
+          "tp": 26,
+          "fp": 4,
+          "fn": 0,
+          "support": 26,
+          "redaction_misses": 0,
+          "precision": 0.8666666666666667,
+          "recall": 1.0,
+          "f1": 0.9285714285714286,
+          "redaction_miss_rate": 0.0
+        }
+      }
+    },
+    "diagnostic_note": "Valid-output-only scores exclude failed messages; they are not headline performance. All-message metrics above retain every failure."
+  }
+}

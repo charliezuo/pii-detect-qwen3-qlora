@@ -1,0 +1,23 @@
+{
+  "runtime": "llama.cpp CPU",
+  "llama_cpp_release": "b12855",
+  "gguf_repository": "Qwen/Qwen3-1.7B-GGUF",
+  "gguf_revision": "90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+  "base_model_format": "Q8_0",
+  "adapter_format": "F32 GGUF LoRA",
+  "threads": 2,
+  "source_model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "prompt_hash": "b64696e2f1d3d2336a6f90b00bfa983f51c5299c4480483b49f1c719a9d5118b",
+  "generation": {
+    "max_new_tokens": 512,
+    "temperature": 0,
+    "repeat_penalty": 1
+  },
+  "cache_fingerprint": "cda090492fc2d7ea0b4ce6acb523522123abf50d5ed5dba05943e802f7d023d3",
+  "base_gguf_sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+  "adapter_hashes": {
+    "source_adapter_sha256": "d8d3015169f2f31a3d8183d634b76b7812f2a7d48bc8224a0cd27ea5cb1167f3",
+    "converted_adapter_sha256": "0d4e4dc27e414f17b628b0535d9f4434a7f64917225775cdc31ae0ed8fd7b8b1"
+  },
+  "latency_note": "Loopback request time; model loading excluded, shared prompt prefixes may be cached. Desktop applications were active; not an isolated hardware benchmark. No dedicated 5 KB benchmark was run."
+}

@@ -1,0 +1,21 @@
+{
+  "metrics": {
+    "train_runtime": 3034.271,
+    "train_samples_per_second": 0.976,
+    "train_steps_per_second": 0.122,
+    "total_flos": 9903394507370496.0,
+    "train_loss": 0.07251001701161668,
+    "epoch": 2.0
+  },
+  "dev_loss_metrics": {
+    "eval_loss": 0.039326805621385574,
+    "eval_runtime": 51.4776,
+    "eval_samples_per_second": 4.662,
+    "eval_steps_per_second": 4.662,
+    "epoch": 2.0
+  },
+  "elapsed_this_session_s": 3089.0394778739997,
+  "peak_gpu_allocated_gb": 4.115055084228516,
+  "resumed_from_checkpoint": null,
+  "completed_optimizer_steps": 370
+}
