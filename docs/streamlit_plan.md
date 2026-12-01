@@ -1,6 +1,6 @@
 # Planned Streamlit Community Cloud demo
 
-**Status: design only. No app is implemented or deployed by this reference-preparation step.**
+**Superseded:** the selected implementation is [Gradio on a CPU Hugging Face Docker Space](huggingface_deployment.md). The notes below describe the earlier Streamlit option, not the current deployment target.
 
 ## Proposed first version
 
