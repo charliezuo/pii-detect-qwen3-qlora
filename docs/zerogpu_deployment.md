@@ -115,3 +115,13 @@ case missed both occurrences despite valid JSON; no automatically cleared text
 was provided. These examples do not establish general precision/recall or replace
 the frozen CPU benchmark. [Aggregate hosted evidence](../reports/zerogpu_smoke_report.json)
 contains case outcomes and timings without messages, raw predictions or credentials.
+
+Separate input-boundary checks rejected empty input, 5,121-byte input and token-context
+overflow without producing a redacted copy. A single 5,120-byte generated clean
+message used 1,223 input tokens and took **0.671 seconds of GPU generation but
+41.956 seconds end to end**. Even the empty-input rejection took 19.332 seconds
+end to end in that run, despite no GPU inference. The app's queue, transport and
+shared-host overhead were not separately measured. These observations show that
+fast GPU computation does not establish predictable free-host response latency.
+The large-message observation is included separately in the aggregate report;
+it is not a repeated large-input benchmark.

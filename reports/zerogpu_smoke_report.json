@@ -139,6 +139,55 @@
     "Queue time, network time and GPU worker startup are included in end-to-end timings but were not individually measured.",
     "An earlier request returned a generic unavailable result before a restart; that failed attempt is outside this eight-case run and its cause was not classified.",
     "The embedded-instruction case missed both SIN occurrences despite valid JSON.",
-    "Large inputs up to 5 KB have not been benchmarked on this host."
-  ]
+    "Only one 5 KB generated fixture was checked separately; no repeated large-input or concurrency benchmark was run."
+  ],
+  "input_limit_checks": {
+    "purpose": "Generated input-boundary checks; no submitted text or raw responses saved. A single large-message observation is not a latency benchmark.",
+    "cases": [
+      {
+        "id": "empty",
+        "input_bytes": 0,
+        "status": "not_processed",
+        "end_to_end_seconds": 19.332,
+        "gpu_generation_seconds": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "schema_valid": null,
+        "redacted_copy_provided": false
+      },
+      {
+        "id": "over_byte_limit",
+        "input_bytes": 5121,
+        "status": "not_processed",
+        "end_to_end_seconds": 0.442,
+        "gpu_generation_seconds": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "schema_valid": null,
+        "redacted_copy_provided": false
+      },
+      {
+        "id": "context_overflow",
+        "input_bytes": 4000,
+        "status": "not_processed",
+        "end_to_end_seconds": 0.57,
+        "gpu_generation_seconds": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "schema_valid": null,
+        "redacted_copy_provided": false
+      },
+      {
+        "id": "five_kib_clean",
+        "input_bytes": 5120,
+        "status": "no_entities_detected",
+        "end_to_end_seconds": 41.956,
+        "gpu_generation_seconds": 0.6707986218389124,
+        "input_tokens": 1223,
+        "output_tokens": 5,
+        "schema_valid": true,
+        "redacted_copy_provided": false
+      }
+    ]
+  }
 }
