@@ -58,6 +58,8 @@ python app.py
 
 Use a separate app environment from the training dependencies. Configure verified local assets for live inference, or publish to a protected CPU Docker Space. Without adapter configuration, live detection is disabled and the evaluation remains available. [Full setup, privacy behavior and deployment instructions](docs/huggingface_deployment.md).
 
+For a shared GPU demo, use the separate [ZeroGPU deployment](docs/zerogpu_deployment.md). It keeps the adapter in a private model repository and uses BF16 PyTorch/PEFT inference. Its displayed CPU evaluation is labeled separately; GPU performance must be measured on the hosted app.
+
 ## Run the offline checks
 
 Python **3.10+**; Python **3.12** is the reference environment. These checks need no GPU, model weights, dataset download, or third-party Python packages:

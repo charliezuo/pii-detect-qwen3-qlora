@@ -1,0 +1,9 @@
+gradio==6.32.0
+spaces==0.53.0
+torch==2.8.0
+transformers==5.24.1
+peft==0.22.0
+accelerate==1.16.0
+huggingface-hub==1.33.0
+tokenizers==0.23.1
+safetensors==0.8.0

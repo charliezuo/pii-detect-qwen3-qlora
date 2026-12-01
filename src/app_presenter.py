@@ -53,7 +53,7 @@ class DisplayResult:
 
 def present(text, prediction):
     parsed = parse_prediction(prediction["raw"], text)
-    details = {"status": "needs_review", "model": "Qwen3 PII v2", "format": "Q8_0 + F32 LoRA",
+    details = {"status": "needs_review", "model": "Qwen3 PII v2", "format": prediction.get("format", "Q8_0 + F32 LoRA"),
                "schema_valid": parsed["schema_valid"], "validation_error": parsed["error"],
                "generation_truncated": bool(prediction.get("generation_truncated")),
                "input_tokens": prediction.get("input_tokens"), "output_tokens": prediction.get("output_tokens"),
