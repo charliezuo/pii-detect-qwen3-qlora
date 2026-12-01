@@ -23,6 +23,15 @@ startup using ZeroGPU's emulation. Only generation is inside `@spaces.GPU(durati
 Input validation/tokenization precede allocation; request-local KV caches are not reused.
 Shared GPU queues, startup, daily quotas and network time affect end-to-end latency.
 
+The host pins `spaces==0.52.1`; the app dependency matches that platform pin. Private
+adapter files use bounded HTTPS GETs to their immutable revision and are verified
+against the original SHA-256 values before an atomic cache update. This avoids a
+hosted redirect path that loses the Hub client's expected HEAD metadata. The Hub
+client still handles the public base/tokenizer downloads. Adapter safetensors are
+read on CPU before module-level CUDA placement because direct safetensors CUDA I/O
+bypasses ZeroGPU startup emulation. PEFT adapter-key checking is strict, so a mismatch
+fails startup instead of silently serving the base model.
+
 The Evaluation tab labels its measurements as the existing **CPU Q8** benchmark.
 It does not claim those scores apply to the GPU backend. Hosted checks must record
 actual behavior and speed before reporting a GPU result.
@@ -88,3 +97,21 @@ identify startup/queue effects. A few smoke cases do not replace the frozen benc
 
 Applicable dataset/model terms remain in [third-party notices](../THIRD_PARTY_NOTICES.md).
 Private packaging does not grant additional artifact or serving rights.
+
+## Observed hosted smoke results
+
+The deployed Space completed eight generated diagnostic cases on BF16 ZeroGPU.
+The first successful observed request took **20.283 seconds end to end**. The next
+seven took **1.318–1.993 seconds** (median **1.525 seconds**); median GPU generation
+time across all eight was **0.625 seconds**. Queue/network/worker startup overhead
+was not individually instrumented. These are small-message measurements, not a
+5 KB, concurrency or production load benchmark. An earlier request returned a
+generic unavailable result before a restart; its cause was not classified and it
+is outside this eight-case run.
+
+Positive fixtures covered all five labels, including repeated email and SIN spans.
+The clean fixture produced an empty result. The paired trailing-instruction SIN
+case missed both occurrences despite valid JSON; no automatically cleared text
+was provided. These examples do not establish general precision/recall or replace
+the frozen CPU benchmark. [Aggregate hosted evidence](../reports/zerogpu_smoke_report.json)
+contains case outcomes and timings without messages, raw predictions or credentials.
