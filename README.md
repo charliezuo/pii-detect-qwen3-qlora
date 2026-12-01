@@ -9,7 +9,7 @@ A reproducible post-training experiment that adapts **Qwen3-1.7B** to extract fi
 - v2 QLoRA training completed on a Tesla T4: **370 optimizer steps, two epochs, 50.6 minutes**, peak allocated GPU memory **4.12 GiB**.
 - The downloaded training folder contained **46/240 development generations**. Those partial results are labeled as partial; the folder does not establish why the remaining files were missing.
 - A separate local CPU evaluation completed **all 360 frozen test messages plus 20 authored challenge cases** using the saved adapter.
-- This repository prepares the reference code and documentation. **The Streamlit app has not been implemented or deployed.** Its planned architecture is described in [the deployment plan](docs/streamlit_plan.md).
+- A **Gradio CPU app** is implemented for Hugging Face Docker Spaces. See [app setup and deployment](docs/huggingface_deployment.md). Hosting status is separate from the recorded model results; no public deployment is claimed until verified.
 
 ## Measured v2 results
 
@@ -43,7 +43,20 @@ tests/                               annotation, parser, metric and cache checks
 configs/v2_experiment.json            recorded configuration and upstream revisions
 reports/v2/                          aggregate results and provenance only
 docs/                                training, evaluation, model card, reproduction
+app.py                               Gradio app entrypoint
+Dockerfile                           pinned CPU runtime for Hugging Face Spaces
 ```
+
+## Gradio app
+
+The interface includes generated examples, highlighted entities, exact spans, redacted text, raw-output inspection, and measured evaluation/model-detail tabs. The app reuses the evaluated Q8 weights and strict parser; it does not train a model or simulate predictions when weights are unavailable.
+
+```bash
+python -m pip install -r requirements-app.txt
+python app.py
+```
+
+Use a separate app environment from the training dependencies. Configure verified local assets for live inference, or publish to a protected CPU Docker Space. Without adapter configuration, live detection is disabled and the evaluation remains available. [Full setup, privacy behavior and deployment instructions](docs/huggingface_deployment.md).
 
 ## Run the offline checks
 

@@ -1,0 +1,19 @@
+{
+  "model_name": "Qwen3 PII v2",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "policy_hash": "b64696e2f1d3d2336a6f90b00bfa983f51c5299c4480483b49f1c719a9d5118b",
+  "base_repo_id": "Qwen/Qwen3-1.7B-GGUF",
+  "base_revision": "90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+  "base_filename": "Qwen3-1.7B-Q8_0.gguf",
+  "base_sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+  "tokenizer_filename": "tokenizer.json",
+  "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "adapter_filename": "pii_v2_adapter.gguf",
+  "adapter_sha256": "0d4e4dc27e414f17b628b0535d9f4434a7f64917225775cdc31ae0ed8fd7b8b1",
+  "llama_cpp_release": "b12855",
+  "max_input_bytes": 5120,
+  "context_tokens": 4096,
+  "max_new_tokens": 512,
+  "threads": 2
+}
