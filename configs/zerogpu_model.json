@@ -1,0 +1,15 @@
+{
+  "model_name": "Qwen3 PII v2",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "policy_hash": "b64696e2f1d3d2336a6f90b00bfa983f51c5299c4480483b49f1c719a9d5118b",
+  "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "adapter_files": {
+    "adapter_model.safetensors": "d8d3015169f2f31a3d8183d634b76b7812f2a7d48bc8224a0cd27ea5cb1167f3",
+    "adapter_config.json": "76307be9865a016a41a8aad3f03e1eb96f80ac5c050f6d587788cfc67ddb072f"
+  },
+  "context_tokens": 4096,
+  "max_new_tokens": 512,
+  "gpu_duration_seconds": 60,
+  "runtime_format": "BF16 base + original PEFT LoRA"
+}

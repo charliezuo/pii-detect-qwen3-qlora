@@ -57,6 +57,8 @@ def analyze_message(text, engine):
 def build_app(engine):
     import gradio as gr
     reports = json.loads((PROJECT / "reports/v2/cpu_tuned_report.json").read_text(encoding="utf-8"))
+    runtime_description = getattr(engine, "runtime_description", "Q8_0 GGUF base + F32 LoRA, llama.cpp b12855, CPU.")
+    evidence_notice = getattr(engine, "evidence_notice", "CPU Q8 and the original Colab NF4 backend are different. The app retains the evaluated weights and prompt, but it clears request context and does not reuse user prompts; hosted timings may differ.")
     with gr.Blocks(analytics_enabled=False, title="PII Lab · Qwen3") as app:
         gr.HTML('''<header class="pii-header"><div class="pii-eyebrow">POST-TRAINING EXPLORER</div>
           <h1>PII Lab</h1><p>Find sensitive entities in English messages with a Qwen3-1.7B QLoRA adapter.
@@ -128,12 +130,14 @@ def build_app(engine):
 - **Embedded instructions:** all 20 generated messages ending with an instruction to return no entities missed their SINs, despite valid JSON.
 - **Limited Canadian evidence:** 160 generated messages use eight template families; they do not establish performance on real Canadian communications.
 
-CPU Q8 and the original Colab NF4 backend are different. The app retains the evaluated weights and prompt, but it clears request context and does not reuse user prompts; hosted timings may differ.
-
 [Full evaluation and failure analysis](https://github.com/charliezuo/pii-detect-qwen3-qlora/blob/main/docs/evaluation.md)""")
+                gr.Markdown(evidence_notice)
             with gr.Tab("Model details"):
                 gr.Markdown("""## Qwen3 PII v2
-**Base:** Qwen/Qwen3-1.7B. **Training:** QLoRA, rank 8, two epochs, 370 optimizer steps. **App inference:** Q8_0 GGUF base + F32 LoRA, llama.cpp b12855, CPU.
+**Base:** Qwen/Qwen3-1.7B. **Training:** QLoRA, rank 8, two epochs, 370 optimizer steps.
+""")
+                gr.Markdown("**App inference:** " + runtime_description)
+                gr.Markdown("""
 
 The model returns exact text values and entity labels. A strict parser locates every occurrence, including repeated values. Invalid or incomplete outputs receive a review state. Empty detections do not certify that text is clear of PII, and no calibrated confidence score is available.
 
