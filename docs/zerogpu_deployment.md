@@ -97,3 +97,21 @@ identify startup/queue effects. A few smoke cases do not replace the frozen benc
 
 Applicable dataset/model terms remain in [third-party notices](../THIRD_PARTY_NOTICES.md).
 Private packaging does not grant additional artifact or serving rights.
+
+## Observed hosted smoke results
+
+The deployed Space completed eight generated diagnostic cases on BF16 ZeroGPU.
+The first successful observed request took **20.283 seconds end to end**. The next
+seven took **1.318–1.993 seconds** (median **1.525 seconds**); median GPU generation
+time across all eight was **0.625 seconds**. Queue/network/worker startup overhead
+was not individually instrumented. These are small-message measurements, not a
+5 KB, concurrency or production load benchmark. An earlier request returned a
+generic unavailable result before a restart; its cause was not classified and it
+is outside this eight-case run.
+
+Positive fixtures covered all five labels, including repeated email and SIN spans.
+The clean fixture produced an empty result. The paired trailing-instruction SIN
+case missed both occurrences despite valid JSON; no automatically cleared text
+was provided. These examples do not establish general precision/recall or replace
+the frozen CPU benchmark. [Aggregate hosted evidence](../reports/zerogpu_smoke_report.json)
+contains case outcomes and timings without messages, raw predictions or credentials.
