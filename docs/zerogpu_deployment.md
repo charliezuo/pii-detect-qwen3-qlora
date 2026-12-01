@@ -23,6 +23,15 @@ startup using ZeroGPU's emulation. Only generation is inside `@spaces.GPU(durati
 Input validation/tokenization precede allocation; request-local KV caches are not reused.
 Shared GPU queues, startup, daily quotas and network time affect end-to-end latency.
 
+The host pins `spaces==0.52.1`; the app dependency matches that platform pin. Private
+adapter files use bounded HTTPS GETs to their immutable revision and are verified
+against the original SHA-256 values before an atomic cache update. This avoids a
+hosted redirect path that loses the Hub client's expected HEAD metadata. The Hub
+client still handles the public base/tokenizer downloads. Adapter safetensors are
+read on CPU before module-level CUDA placement because direct safetensors CUDA I/O
+bypasses ZeroGPU startup emulation. PEFT adapter-key checking is strict, so a mismatch
+fails startup instead of silently serving the base model.
+
 The Evaluation tab labels its measurements as the existing **CPU Q8** benchmark.
 It does not claim those scores apply to the GPU backend. Hosted checks must record
 actual behavior and speed before reporting a GPU result.

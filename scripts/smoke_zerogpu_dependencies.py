@@ -4,14 +4,19 @@ This downloads no model weights and does not establish ZeroGPU or PII accuracy.
 """
 import spaces  # must precede torch
 import torch
+import tempfile
 from transformers import Qwen3Config, Qwen3ForCausalLM
-from peft import LoraConfig, get_peft_model
+from peft import LoraConfig, PeftModel, get_peft_model
 
 config = Qwen3Config(vocab_size=64, hidden_size=32, intermediate_size=64, num_hidden_layers=1,
     num_attention_heads=2, num_key_value_heads=2, head_dim=16, max_position_embeddings=128,
     bos_token_id=1, eos_token_id=2, pad_token_id=0)
 model = get_peft_model(Qwen3ForCausalLM(config),
     LoraConfig(r=2, lora_alpha=4, target_modules=["q_proj", "v_proj"], task_type="CAUSAL_LM"))
+with tempfile.TemporaryDirectory(prefix="pii-adapter-check-") as directory:
+    model.save_pretrained(directory, safe_serialization=True)
+    model = PeftModel.from_pretrained(Qwen3ForCausalLM(config), directory,
+        torch_device="cpu", is_trainable=False, strict_adapter_check="error")
 model.eval()
 ids = torch.tensor([[1, 4, 5]])
 with torch.inference_mode():
