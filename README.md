@@ -2,14 +2,25 @@
 
 A reproducible post-training experiment that adapts **Qwen3-1.7B** to extract five entity types from English messages: **PERSON, EMAIL, ADDRESS, Canadian SIN, and DRIVER_LICENSE**. The model generates exact-text JSON entities; the application parser locates and masks every exact occurrence.
 
+**[Try the live app on Hugging Face](https://huggingface.co/spaces/mldscz/pii_detect_qwen_qlora)** · [Hosted setup and measured behavior](docs/zerogpu_deployment.md)
+
 [Open the training notebook in Colab](https://colab.research.google.com/github/charliezuo/pii-detect-qwen3-qlora/blob/main/notebooks/01_train_and_evaluate.ipynb) · [Training](docs/training.md) · [Evaluation](docs/evaluation.md) · [Model card](docs/model_card.md)
+
+## Demo cautions
+
+- **Use synthetic examples.** Do not submit real personal, sensitive or confidential information. Hosted inputs are processed on Hugging Face infrastructure.
+- **Review every result.** The model can miss PII and produce false positives. Empty detections or valid JSON do not establish that text is free of PII; even a redacted result may still contain sensitive information. Use this as a research demo, not as an automatic privacy safeguard.
+- **Known failures remain.** Address detection is incomplete, and instructions embedded in a message can cause the model to omit SINs. See the [failure analysis](docs/evaluation.md).
+- **Detection is not verification.** The app does not establish whether a SIN or licence number is valid, an address exists, or an email is trustworthy or free of phishing risk.
+- **Free-host latency varies.** ZeroGPU queues, allocation, sleep and daily quotas affect availability. End-to-end responses can take tens of seconds even when GPU computation takes less than one second. See the [observed timings and limitations](docs/zerogpu_deployment.md#observed-hosted-smoke-results).
+- **Keep benchmark scope clear.** The scores below come from the CPU Q8 evaluation. The live app uses BF16 GPU inference and has generated smoke checks, not a full matched GPU benchmark or production load test.
 
 ## Current status
 
 - v2 QLoRA training completed on a Tesla T4: **370 optimizer steps, two epochs, 50.6 minutes**, peak allocated GPU memory **4.12 GiB**.
 - The downloaded training folder contained **46/240 development generations**. Those partial results are labeled as partial; the folder does not establish why the remaining files were missing.
 - A separate local CPU evaluation completed **all 360 frozen test messages plus 20 authored challenge cases** using the saved adapter.
-- A **Gradio CPU app** is implemented for Hugging Face Docker Spaces. See [app setup and deployment](docs/huggingface_deployment.md). Hosting status is separate from the recorded model results; no public deployment is claimed until verified.
+- The **Gradio ZeroGPU app is deployed on Hugging Face**, with the adapter stored in a private model repository. See [hosted setup and smoke results](docs/zerogpu_deployment.md). A separate [local CPU app](docs/huggingface_deployment.md) remains available.
 
 ## Measured v2 results
 
@@ -49,7 +60,9 @@ Dockerfile                           pinned CPU runtime for Hugging Face Spaces
 
 ## Gradio app
 
-The interface includes generated examples, highlighted entities, exact spans, redacted text, raw-output inspection, and measured evaluation/model-detail tabs. The app reuses the evaluated Q8 weights and strict parser; it does not train a model or simulate predictions when weights are unavailable.
+The interface includes generated examples, highlighted entities, exact spans, redacted text, raw-output inspection, and measured evaluation/model-detail tabs. The local CPU app uses the evaluated Q8 base and F32 GGUF adapter; the hosted ZeroGPU app uses a BF16 base and the original PEFT adapter. Both retain the fixed prompt and strict parser and disable live inference when model configuration is missing.
+
+To run the local CPU interface:
 
 ```bash
 python -m pip install -r requirements-app.txt
@@ -58,7 +71,7 @@ python app.py
 
 Use a separate app environment from the training dependencies. Configure verified local assets for live inference, or publish to a protected CPU Docker Space. Without adapter configuration, live detection is disabled and the evaluation remains available. [Full setup, privacy behavior and deployment instructions](docs/huggingface_deployment.md).
 
-For a shared GPU demo, use the separate [ZeroGPU deployment](docs/zerogpu_deployment.md). It keeps the adapter in a private model repository and uses BF16 PyTorch/PEFT inference. Its displayed CPU evaluation is labeled separately; GPU performance must be measured on the hosted app.
+For the hosted app, see the [ZeroGPU deployment and observed results](docs/zerogpu_deployment.md). Its displayed CPU evaluation is labeled separately from GPU inference.
 
 ## Run the offline checks
 
