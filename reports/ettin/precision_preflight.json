@@ -1,0 +1,29 @@
+{
+  "scope": "Engineering preflight only; actual private run_2 model/caches have not been calibrated locally.",
+  "offline_tests_passed": 103,
+  "reconstructed_source_data_matches_run2_hash": true,
+  "gold_annotation_preservation_checks": 26176,
+  "annotation_check_scope": "Policies applied to annotated train/development/selection spans only; not model predictions or a quality benchmark.",
+  "new_training_fixtures_screened": 864,
+  "protected_values_and_messages_excluded": true,
+  "cpu_continuation_api_integration": {
+    "scope": "One-step CPU continuation API integration on a small public-weight test checkpoint. Actual run_2 private weights/predictions are not available locally.",
+    "actual_cpu_backward_update": true,
+    "development_policy_calibration": true,
+    "precision_guarded_checkpoint_selection": true,
+    "candidate_save_and_inference_settings": true,
+    "baseline_fallback_available": true,
+    "torch": "2.11.0+cpu",
+    "not_executed": [
+      "run_2 development calibration",
+      "Colab GPU continuation",
+      "final evaluation"
+    ]
+  },
+  "final_predictions_or_oracle_checks_generated": false,
+  "source_hashes": {
+    "ettin_precision.py": "06cae8cd1a5695d5914882f8fcf173ecb13fc5ba60295011042f643e26630284",
+    "ettin_precision_runtime.py": "8d04a83c71f244360d90f262c28027dec4dbdd60a4dd9231d8b0ffb8d3cb35d1"
+  },
+  "next_check": "Run notebook 04 in calibrate mode against private run_2 artifacts on Colab CPU."
+}

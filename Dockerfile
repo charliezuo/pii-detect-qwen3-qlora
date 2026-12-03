@@ -36,8 +36,11 @@ COPY requirements-app.txt .
 RUN python -m pip install --no-cache-dir -r requirements-app.txt
 COPY --chown=user:user app.py .
 COPY --chown=user:user src/pii_core.py src/app_presenter.py src/app_backend.py src/gradio_app.py ./src/
+COPY --chown=user:user src/ettin_core.py src/ettin_policy.py src/ettin_backend.py src/deployment_app.py ./src/
 COPY --chown=user:user configs/app_model.json ./configs/app_model.json
+COPY --chown=user:user configs/ettin_deployment.json ./configs/ettin_deployment.json
 COPY --chown=user:user reports/v2/cpu_tuned_report.json ./reports/v2/cpu_tuned_report.json
+COPY --chown=user:user reports/ettin/deployment_selection_report.json ./reports/ettin/deployment_selection_report.json
 COPY --chown=user:user deployment/model/ /opt/models/
 USER user
 EXPOSE 7860

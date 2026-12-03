@@ -20,6 +20,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements-app.txt
       - run: python scripts/smoke_gradio.py
+      - run: python scripts/smoke_deployment_app.py
   docker:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -33,7 +34,7 @@ jobs:
         run: |
           for attempt in $(seq 1 60); do
             if curl --fail --silent http://127.0.0.1:7860/config > /tmp/pii-config.json; then
-              python -c "import json; d=json.load(open('/tmp/pii-config.json')); assert d['title']=='PII Lab · Qwen3'"
+              python -c "import json; d=json.load(open('/tmp/pii-config.json')); assert d['title']=='PII Lab · Ettin + Qwen'"
               exit 0
             fi
             sleep 2
@@ -55,4 +56,5 @@ jobs:
       - run: python -m pip install -r requirements-zerogpu.txt
       - run: python -m pip check
       - run: python scripts/smoke_zerogpu_dependencies.py
+      - run: python scripts/smoke_ettin_dependencies.py
       - run: python scripts/smoke_zerogpu_space.py

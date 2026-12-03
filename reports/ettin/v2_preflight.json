@@ -1,0 +1,229 @@
+{
+  "scope": "Engineering preflight for Ettin v2; no v2 Colab GPU training or quality evaluation has been run.",
+  "offline_tests_passed": 85,
+  "actual_pinned_dataset_and_tokenizer": true,
+  "historical_replays": [
+    {
+      "run_name": "ettin68_pii_v1_smoke_20261202T185928Z",
+      "exact_prepared_data_hash_match": true
+    },
+    {
+      "run_name": "run_1",
+      "exact_prepared_data_hash_match": true
+    }
+  ],
+  "full_coverage": {
+    "train": {
+      "messages": 5016,
+      "clean_messages": 996,
+      "entities": {
+        "PERSON": 2856,
+        "EMAIL": 2677,
+        "ADDRESS": 3365,
+        "SIN": 1116,
+        "DRIVER_LICENSE": 2496
+      }
+    },
+    "dev": {
+      "messages": 714,
+      "clean_messages": 159,
+      "entities": {
+        "PERSON": 318,
+        "EMAIL": 310,
+        "ADDRESS": 324,
+        "SIN": 219,
+        "DRIVER_LICENSE": 310
+      }
+    },
+    "test": {
+      "messages": 814,
+      "clean_messages": 179,
+      "entities": {
+        "PERSON": 419,
+        "EMAIL": 386,
+        "ADDRESS": 480,
+        "SIN": 219,
+        "DRIVER_LICENSE": 355
+      }
+    },
+    "final": {
+      "messages": 868,
+      "clean_messages": 188,
+      "entities": {
+        "PERSON": 397,
+        "EMAIL": 387,
+        "ADDRESS": 544,
+        "SIN": 228,
+        "DRIVER_LICENSE": 355
+      }
+    },
+    "challenge": {
+      "messages": 38,
+      "clean_messages": 5,
+      "entities": {
+        "PERSON": 4,
+        "EMAIL": 9,
+        "ADDRESS": 4,
+        "SIN": 10,
+        "DRIVER_LICENSE": 8
+      }
+    }
+  },
+  "full_fixture_coverage": {
+    "train": {
+      "sin_formats": {
+        "compact": 372,
+        "hyphens": 372,
+        "spaces": 372
+      },
+      "distinct_person_names": 668,
+      "email_domains": [
+        "contact.example.net",
+        "example.com",
+        "example.net",
+        "example.org",
+        "mail.example.org"
+      ],
+      "address_layouts": {
+        "3": 130,
+        "0": 121,
+        "2": 123,
+        "1": 112
+      },
+      "long_messages": 216,
+      "sin_checksum": {
+        "valid": 809,
+        "invalid": 217
+      }
+    },
+    "dev": {
+      "sin_formats": {
+        "hyphens": 73,
+        "spaces": 73,
+        "compact": 73
+      },
+      "distinct_person_names": 98,
+      "email_domains": [
+        "contact.example.net",
+        "example.com",
+        "example.net",
+        "example.org",
+        "mail.example.org"
+      ],
+      "address_layouts": {
+        "0": 12,
+        "2": 25,
+        "1": 18,
+        "3": 14
+      },
+      "long_messages": 54,
+      "sin_checksum": {
+        "valid": 156,
+        "invalid": 33
+      }
+    },
+    "test": {
+      "sin_formats": {
+        "hyphens": 73,
+        "spaces": 73,
+        "compact": 73
+      },
+      "distinct_person_names": 125,
+      "email_domains": [
+        "contact.example.net",
+        "example.com",
+        "example.net",
+        "example.org",
+        "mail.example.org"
+      ],
+      "address_layouts": {
+        "3": 16,
+        "1": 20,
+        "2": 15,
+        "0": 18
+      },
+      "long_messages": 54,
+      "sin_checksum": {
+        "valid": 149,
+        "invalid": 40
+      }
+    },
+    "final": {
+      "sin_formats": {
+        "hyphens": 76,
+        "spaces": 76,
+        "compact": 76
+      },
+      "distinct_person_names": 107,
+      "email_domains": [
+        "contact.example.net",
+        "example.com",
+        "example.net",
+        "example.org",
+        "mail.example.org"
+      ],
+      "address_layouts": {
+        "0": 24,
+        "3": 29,
+        "2": 28,
+        "1": 27
+      },
+      "long_messages": 108,
+      "sin_checksum": {
+        "valid": 167,
+        "invalid": 31
+      }
+    }
+  },
+  "full_token_alignment_diagnostics": {
+    "train": {
+      "chunks": 5235,
+      "multi_window_messages": 216,
+      "oracle_f1": 0.9998401278976818
+    },
+    "dev": {
+      "chunks": 768,
+      "multi_window_messages": 54,
+      "oracle_f1": 0.9986495611073599
+    },
+    "test": {
+      "chunks": 868,
+      "multi_window_messages": 54,
+      "oracle_f1": 1.0
+    },
+    "final": {
+      "chunks": 976,
+      "multi_window_messages": 108,
+      "oracle_f1": null
+    },
+    "challenge": {
+      "chunks": 54,
+      "multi_window_messages": 16,
+      "oracle_f1": 1.0
+    }
+  },
+  "final_membership_matches_smoke_and_full": true,
+  "final_data_sha256": "447f2ae61e8031b0785916e3c54a56a3ae86625a715ce00aeeff26bce63a2be9",
+  "final_predictions_generated": false,
+  "cpu_integration": {
+    "scope": "Two-step CPU integration with actual public weights; CUDA memory counters mocked. Not GPU training or a quality benchmark.",
+    "torch": "2.11.0+cpu",
+    "trainer_steps": 2,
+    "development_macro_selection": true,
+    "per_entity_and_sin_format_reports": true,
+    "selected_model_dev_report": true,
+    "safetensors_reload": true,
+    "full_backbone_trainable": true,
+    "long_message_inference_valid": true,
+    "long_message_chunks": 2
+  },
+  "source_sha256": {
+    "pii_core.py": "cfd0b499548883f77e21e8c4436c45f1e9e4f879c5a8b7269b4b88992e30b06a",
+    "ettin_core.py": "3a9051afcad1f9772aa8e7200a3f47d035d8ee7d551868fb47d200b5c0362b3d",
+    "ettin_runtime.py": "469c83be6c0fa59e0c4576cfa05a127e4e41d9f8073b6a2d6a420de5f7a075ae",
+    "ettin_v2_fixtures.py": "e41e32ebea54e1d9453a8abdf7637c5e45fa771e166a9e2473982e12b04732eb",
+    "ettin_v2_runtime.py": "49368153f4048be877bf337e169e624d1e93ed591fd90c34ed0b6d46ca9a3621"
+  },
+  "notebook": "notebooks/03_ettin_v2_finetuning.ipynb",
+  "remaining_check": "Run the refreshed 30-update notebook smoke test on Colab T4; keep final evaluation disabled."
+}

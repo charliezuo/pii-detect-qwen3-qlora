@@ -1,0 +1,36 @@
+{
+  "source_run_name": "run_2",
+  "source_summary_sha256": "faa31b1430e089177d5c7f1281b3ca4bca760d3b72b9968527974cb989c768ff",
+  "source_code_hashes": {
+    "ettin_core.py": "3a9051afcad1f9772aa8e7200a3f47d035d8ee7d551868fb47d200b5c0362b3d",
+    "ettin_runtime.py": "469c83be6c0fa59e0c4576cfa05a127e4e41d9f8073b6a2d6a420de5f7a075ae",
+    "ettin_v2_fixtures.py": "e41e32ebea54e1d9453a8abdf7637c5e45fa771e166a9e2473982e12b04732eb",
+    "ettin_v2_runtime.py": "49368153f4048be877bf337e169e624d1e93ed591fd90c34ed0b6d46ca9a3621",
+    "pii_core.py": "cfd0b499548883f77e21e8c4436c45f1e9e4f879c5a8b7269b4b88992e30b06a"
+  },
+  "source_model_files": {
+    "config.json": "8ee5ac5532d950b44098a710c47781afe8dcbc8b964926b64df3d26544dc76ed",
+    "inference_config.json": "7d7a627d1d91d4f66574c173b65a77c6978b4219de692af8b70378d48070022e",
+    "model.safetensors": "38255b4639f54ac4a29c91f6082578c4a2ef545b47fbc1b5d5cfa426da393399",
+    "special_tokens_map.json": "ea97ecdbcc73713039d8d64dbb05e3689495c96657fbd9a18f5bed381be81049",
+    "tokenizer.json": "b58f9f4c530a4d12e9cf40fb6b799041e61e7f3870b537f63247349c4c9208d0",
+    "tokenizer_config.json": "2966a59b9e9cf122279aec1249e22e5bc7ad8430c754e95031b13fd128d4e560",
+    "training_args.bin": "045680dc9d0348e907b381d40ca6b6f2c455e08f7f806284c5677e70afca1446"
+  },
+  "source_data_sha256": "5ef7b1edf715d1ed0b03d6cc5da73be5f88fc47347c2bff2b39da0f303c3c493",
+  "final_data_sha256": "447f2ae61e8031b0785916e3c54a56a3ae86625a715ce00aeeff26bce63a2be9",
+  "source_selected_checkpoint_step": 800,
+  "source_environment": {
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "transformers": "4.57.1",
+      "accelerate": "1.10.1",
+      "huggingface-hub": "0.36.2",
+      "tokenizers": "0.22.2",
+      "safetensors": "0.6.2"
+    },
+    "gpu": "Tesla T4",
+    "cuda": "13.0",
+    "gpu_memory_gib": 14.56317138671875
+  }
+}

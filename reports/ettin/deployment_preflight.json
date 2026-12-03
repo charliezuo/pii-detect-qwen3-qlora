@@ -1,0 +1,51 @@
+{
+  "status": "source prepared; waiting for verified Drive-only run_2 inference bundle",
+  "date": "2026-12-03",
+  "live_space_updated": false,
+  "trained_run2_weights_available_locally": false,
+  "approved_pipeline": "Ettin-68M run_2 checkpoint 800 + assemble_negative_context",
+  "runtime": "FP32 CPU, native occurrence offsets, fixed SIN policy",
+  "offline_tests_passed": 119,
+  "policy_parity": "Exact result parity with frozen calibration on 72 generated development fixtures, including empty/fragment variants",
+  "actual_tokenizer_parity": {
+    "cases": 78,
+    "reference_transformers": "4.57.1",
+    "reference_tokenizers": "0.22.2",
+    "deployment_transformers": "5.24.1",
+    "deployment_tokenizers": "0.23.1",
+    "features_offsets_targets_exact_match": true,
+    "coverage": "Generated development, 5 KB, Unicode, whitespace and special-token inputs",
+    "compatibility_fix": "Construct overflow using Encoding.truncate before special-token postprocessing; retain frozen alignment and complete-coverage checks"
+  },
+  "cpu_engineering_integration": {
+    "fixture": "Local small training engineering checkpoint; NOT the approved run_2 model",
+    "torch": "2.11.0+cpu",
+    "transformers": "5.24.1",
+    "short_and_5120_byte_requests_completed": true,
+    "five_kb_tokens": 1024,
+    "five_kb_windows": 3,
+    "run2_accuracy_or_latency_established": false,
+    "separate_tiny_random_modernbert_forward": "passed with real CPU dependencies"
+  },
+  "gradio_http_integration": {
+    "gradio": "6.32.0",
+    "deterministic_engines_only": true,
+    "checks_passed": [
+      "Ettin/Qwen selection and six-output queue API",
+      "Native occurrence offsets versus Qwen exact-string expansion",
+      "Unresolved-review, invalid and empty results withhold redacted copies",
+      "Input byte limit",
+      "Blocked private-file HTTP access"
+    ]
+  },
+  "hosted_versions": "Pinned Torch 2.8.0 + Transformers 5.24.1; Linux CI and actual Space validation still required",
+  "private_artifact_plan": "Append ettin/ to existing private project repo; immutable revision, per-file hashes, existing scoped read token",
+  "not_executed": [
+    "Approved run_2 loading and CPU inference",
+    "Full CPU quality evaluation",
+    "Hosted Ettin inference and latency",
+    "Private model upload and Space update",
+    "Final holdout evaluation"
+  ],
+  "final_holdout": "868 examples reserved; no new final predictions generated"
+}

@@ -1,0 +1,7 @@
+# Native Ettin CPU app; use a separate environment from the Qwen llama.cpp app.
+gradio==6.32.0
+huggingface-hub==1.33.0
+torch==2.8.0
+transformers==5.24.1
+tokenizers==0.23.1
+safetensors==0.8.0

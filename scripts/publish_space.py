@@ -17,6 +17,8 @@ from app_backend import checked_file
 SOURCE_FILES = ["Dockerfile", ".dockerignore", "requirements-app.txt", "app.py", "src/pii_core.py",
     "src/app_backend.py", "src/app_presenter.py", "src/gradio_app.py", "configs/app_model.json",
     "reports/v2/cpu_tuned_report.json", "deployment/model/README.md"]
+SOURCE_FILES += ["src/ettin_core.py","src/ettin_policy.py","src/ettin_backend.py","src/deployment_app.py",
+    "configs/ettin_deployment.json","reports/ettin/deployment_selection_report.json"]
 MARKER = "deployment/space_manifest.json"
 PROJECT_URL = "https://github.com/charliezuo/pii-detect-qwen3-qlora"
 

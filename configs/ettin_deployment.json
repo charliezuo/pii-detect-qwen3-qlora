@@ -1,0 +1,34 @@
+{
+  "model_name": "Ettin-68M run_2 + SIN policy",
+  "model_id": "jhu-clsp/ettin-encoder-68m",
+  "selected_checkpoint_step": 800,
+  "files": {
+    "config.json": "8ee5ac5532d950b44098a710c47781afe8dcbc8b964926b64df3d26544dc76ed",
+    "inference_config.json": "7d7a627d1d91d4f66574c173b65a77c6978b4219de692af8b70378d48070022e",
+    "model.safetensors": "38255b4639f54ac4a29c91f6082578c4a2ef545b47fbc1b5d5cfa426da393399",
+    "special_tokens_map.json": "ea97ecdbcc73713039d8d64dbb05e3689495c96657fbd9a18f5bed381be81049",
+    "tokenizer.json": "b58f9f4c530a4d12e9cf40fb6b799041e61e7f3870b537f63247349c4c9208d0",
+    "tokenizer_config.json": "2966a59b9e9cf122279aec1249e22e5bc7ad8430c754e95031b13fd128d4e560",
+    "decoder_policy.json": "9d3e4ad459a0bfdc12a762d882c22d0b83aa1181dd2e65e3cdb801f6eef6c059"
+  },
+  "policy": {
+    "policy": "assemble_negative_context",
+    "implementation": "ettin_policy.apply_policy",
+    "policy_version": "canadian-precision-v1",
+    "empty_predictions_are_not_all_clear": true,
+    "unresolved_sin_predictions_require_review": true,
+    "calibration_implementation": "ettin_precision.apply_policy",
+    "calibration_source_sha256": "06cae8cd1a5695d5914882f8fcf173ecb13fc5ba60295011042f643e26630284"
+  },
+  "policy_implementation_sha256": "27f6ee9dbf1b50df0ed44265a63af266a24ed2d0cdc852463fb0e6fe8cab4f42",
+  "calibration_policy_source_sha256": "06cae8cd1a5695d5914882f8fcf173ecb13fc5ba60295011042f643e26630284",
+  "max_input_bytes": 5120,
+  "max_length": 512,
+  "stride": 128,
+  "inference_batch_size": 4,
+  "threads": 2,
+  "runtime_format": "FP32 native token spans + approved SIN policy, CPU",
+  "private_repo_prefix": "ettin/",
+  "source_calibration_sha256": "c8ba4de609a2f10b910c5e4693f3c2bc46d1337f83eb712c86e1bccaeb223e1f",
+  "final_holdout_status": "reserved; not evaluated"
+}

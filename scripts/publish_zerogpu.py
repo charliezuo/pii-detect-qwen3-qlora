@@ -13,7 +13,9 @@ from zerogpu_backend import load_config
 PROJECT_URL = "https://github.com/charliezuo/pii-detect-qwen3-qlora"
 MARKER = "deployment/project_manifest.json"
 SOURCE_FILES = ["src/pii_core.py", "src/app_backend.py", "src/app_presenter.py", "src/gradio_app.py",
-    "src/zerogpu_backend.py", "configs/zerogpu_model.json", "reports/v2/cpu_tuned_report.json"]
+    "src/zerogpu_backend.py", "configs/zerogpu_model.json", "reports/v2/cpu_tuned_report.json",
+    "src/ettin_core.py", "src/ettin_policy.py", "src/ettin_backend.py", "src/deployment_app.py",
+    "configs/ettin_deployment.json", "reports/ettin/deployment_selection_report.json"]
 
 
 def adapter_payload(directory):
@@ -31,7 +33,8 @@ def source_payload():
     files = {name: ROOT / name for name in SOURCE_FILES}
     files.update({"app.py": ROOT / "deployment/zerogpu/app.py", "README.md": ROOT / "deployment/zerogpu/README.md",
         "requirements.txt": ROOT / "requirements-zerogpu.txt"})
-    files[MARKER] = json.dumps({"project": PROJECT_URL, "backend": "ZeroGPU BF16 + PEFT", "private_adapter": True}).encode()
+    files[MARKER] = json.dumps({"project": PROJECT_URL, "backend": "Ettin CPU + SIN policy / Qwen ZeroGPU BF16 + PEFT",
+        "private_adapter": True, "private_ettin": True}).encode()
     return files
 
 
@@ -46,12 +49,12 @@ def ensure_project_repo(api, repo_id, repo_type, info):
             raise RuntimeError("The destination belongs to a different project.")
 
 
-def commit_files(api, repo_id, repo_type, files, parent):
+def commit_files(api, repo_id, repo_type, files, parent, message=None):
     from huggingface_hub import CommitOperationAdd
     operations = [CommitOperationAdd(path_in_repo=name,
         path_or_fileobj=value if isinstance(value, Path) else io.BytesIO(value)) for name, value in files.items()]
     return api.create_commit(repo_id, repo_type=repo_type, operations=operations, parent_commit=parent,
-        commit_message="Deploy verified Qwen3 PII v2 " + ("private adapter" if repo_type == "model" else "ZeroGPU app"))
+        commit_message=message or "Deploy verified Qwen3 PII v2 " + ("private adapter" if repo_type == "model" else "ZeroGPU app"))
 
 
 def publish(api, space_id, adapter_repo, adapter_files, source_files):

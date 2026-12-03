@@ -24,6 +24,10 @@ def main():
             ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
     ast.parse((ROOT / "app.py").read_text(encoding="utf-8"))
     subprocess.check_call([sys.executable, str(ROOT / "scripts/build_notebook.py"), "--check"])
+    subprocess.check_call([sys.executable, str(ROOT / "scripts/build_ettin_notebook.py"), "--check"])
+    subprocess.check_call([sys.executable, str(ROOT / "scripts/build_ettin_v2_notebook.py"), "--check"])
+    subprocess.check_call([sys.executable, str(ROOT / "scripts/build_ettin_precision_notebook.py"), "--check"])
+    subprocess.check_call([sys.executable, str(ROOT / "scripts/build_ettin_export_notebook.py"), "--check"])
     notebook = json.loads((ROOT / "notebooks/01_train_and_evaluate.ipynb").read_text(encoding="utf-8"))
     assert notebook["nbformat"] == 4 and len({c["id"] for c in notebook["cells"]}) == len(notebook["cells"])
     for cell in notebook["cells"]:

@@ -1,0 +1,33 @@
+{
+  "scope": "Engineering verification only; no Colab GPU run or representative fine-tuning evaluation.",
+  "model_id": "jhu-clsp/ettin-encoder-68m",
+  "model_revision": "ac19ae4bc51093b31c475665ac872a936d056cc2",
+  "upstream_weights_sha256": "97ef650cbe35e69c363f28edbbc30be68912130d6a909de3a05714bd7bb1217d",
+  "offline_project_tests_passed": 72,
+  "actual_public_tokenizer": {
+    "generated_messages": 62,
+    "windows": 78,
+    "complete_window_coverage": true,
+    "scope": "Generated fixtures and authored checks only; not the HF dataset audit."
+  },
+  "cpu_integration": {
+    "torch": "2.11.0+cpu",
+    "full_backbone_gradient_update": true,
+    "safetensors_save_reload": true,
+    "short_and_five_kb_inference_valid": true,
+    "five_kb_overflow_windows": 2,
+    "trainer_steps": 2,
+    "all_parameters_trainable": true,
+    "trainable_parameters": 68412939,
+    "development_span_metric_and_best_checkpoint": true,
+    "scope": "Small CPU integration with CUDA memory counters mocked; no simulated CUDA training."
+  },
+  "not_executed": [
+    "Colab installation",
+    "GPU/FP16 training",
+    "full fresh HF data preparation",
+    "full trained-model evaluation",
+    "deployment",
+    "GitHub publishing"
+  ]
+}

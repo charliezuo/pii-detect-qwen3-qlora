@@ -1,0 +1,6 @@
+# Keep Colab's CUDA PyTorch installation; PyTorch >= 2.6 is required.
+transformers==4.57.1
+accelerate==1.10.1
+huggingface-hub==0.36.2
+tokenizers==0.22.2
+safetensors==0.6.2
