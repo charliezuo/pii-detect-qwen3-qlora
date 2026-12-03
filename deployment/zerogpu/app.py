@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 from app_backend import BackendError
 from deployment_app import build_app, launch_options, private_paths
-from ettin_backend import EttinEngine
+from ettin_process import CpuWorkerEngine
 from zerogpu_backend import (ZeroGpuEngine, UnavailableZeroGpuEngine, deployment_settings,
     fetch_artifacts, generate_tokens, load_config, load_model)
 
@@ -32,7 +32,7 @@ else:
     ENGINE = ZeroGpuEngine(run_on_gpu, TOKENIZER_PATH, CONFIG)
 
 if __name__ == "__main__":
-    ENGINES = {"ettin": EttinEngine(), "qwen": ENGINE}
+    ENGINES = {"ettin": CpuWorkerEngine(), "qwen": ENGINE}
     app = build_app(ENGINES)
     # The private Hub cache, including adapter files and auth metadata, must never be file-served.
     private_cache = Path(os.getenv("HF_HOME", str(Path.home() / ".cache/huggingface"))).resolve()

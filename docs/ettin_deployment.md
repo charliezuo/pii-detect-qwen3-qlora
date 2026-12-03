@@ -1,8 +1,8 @@
 # Ettin-68M with the approved SIN policy
 
-The prepared application runs fully fine-tuned **Ettin-68M run_2, checkpoint 800**, with the development-selected `assemble_negative_context` policy. This calibration changed decoding, not weights. Ettin runs in FP32 on CPU and becomes the default detector when configured. The existing Qwen3 QLoRA detector remains available for comparison through ZeroGPU.
+The deployed application runs fully fine-tuned **Ettin-68M run_2, checkpoint 800**, with the development-selected `assemble_negative_context` policy. This calibration changed decoding, not weights. Ettin runs in FP32 in a separate CPU worker and is the default detector on the live Space. Process isolation prevents CPU model loading from disrupting ZeroGPU CUDA initialization in the web process. The existing Qwen3 QLoRA detector remains available for comparison through ZeroGPU.
 
-**Deployment status:** source implementation is prepared locally. The live Space still runs Qwen until the complete, verified run_2 weights arrive from Drive. The aggregate calibration ZIP does not contain model weights. No new GPU training is required to export the model or run Ettin inference.
+**Deployment status:** deployed and checked on 2026-12-03 at [the live Space](https://huggingface.co/spaces/mldscz/pii_detect_qwen_qlora). The complete Drive bundle passed every approved hash; private weights are pinned at `6c0f9d25aabe3342291bfada3630bfedda153265`. Tested Space source: `c772588a0321dc6d672a7bd922a47d3a50978e53`. The existing hardware, Qwen adapter revision and token scope were retained. No training was rerun.
 
 ## What the app applies
 
@@ -64,3 +64,24 @@ Recorded results below use previously inspected selection suites and cached Cola
 On the generated short selection, clean-message false alarms fell from 29/90 to 0/90. Five of 270 PII-containing messages still leaked some PII; 27 sensitive characters remained. SIN extraction was perfect on this generated selection, but development SIN precision/recall were approximately 93.5%/96.7%. The generated result does not establish real-world reliability.
 
 HF selection still had leakage in 30/320 positive messages and false alarms in 7/80 clean messages. The 868-message final holdout remains reserved. See [aggregate deployment evidence](../reports/ettin/deployment_selection_report.json), [calibration procedure](ettin_canadian_precision.md), and [training guide](ettin_v2_training.md). Historical cached inference timing must not be described as current CPU or hosted latency.
+
+
+## Hosted deployment smoke
+
+The final isolated-worker deployment passed 11 authored synthetic CPU smoke cases plus separate review, byte-limit, anonymous-access and private-file checks. Qwen successfully extracted an email both **before and after** Ettin CPU inference. Private model/policy file-serving attempts returned HTTP 403. The four new worker-isolation tests bring the offline suite to **123 passing checks**.
+
+| Observation | Measured result |
+|---|---:|
+| Warm short requests, median end to end | 0.407 s |
+| Warm short requests, observed range | 0.380–0.423 s |
+| First isolated-worker request observed after deployment | 4.855 s |
+| Later first request in the UTF-8 verification batch | 6.790 s |
+| Long-tail probe, 4,971 bytes / 869 tokens / two windows | 0.817 s |
+
+The first uncached deployment request, before worker isolation, took 19.416 s. Cache/loading state and queue/network conditions differ across these observations. They are small sequential diagnostics, not a load test, percentile benchmark or latency guarantee.
+
+**A material miss remains:** the long-tail probe returned no entities and missed its one SIN (11 sensitive characters), despite complete window coverage. The app withheld its redacted copy and did not call the text safe. Across the 11 intended UTF-8 authored cases, exact extraction counts were 14 TP, 0 FP and 1 FN; these inspected examples are not a representative quality estimate. A separate malformed six-digit SIN triggered review and withheld the redacted copy. No policy or weights were tuned using these probes.
+
+The Windows CPU smoke uses Torch 2.11.0+cpu; hosted requirements pin Torch 2.8.0. These checks do not establish full deployment CPU accuracy on the frozen selection data. The **868-example final holdout remains reserved**.
+
+[Hosted aggregate observations](../reports/ettin/deployment_hosted_smoke.json) · [Local trained-model smoke](../reports/ettin/deployment_cpu_smoke.json) · [CPU process integration](../reports/ettin/deployment_process_integration.json). These files contain aggregate diagnostics only; no submitted text or raw predictions.

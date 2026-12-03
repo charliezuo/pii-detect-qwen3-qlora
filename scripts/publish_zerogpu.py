@@ -15,6 +15,7 @@ MARKER = "deployment/project_manifest.json"
 SOURCE_FILES = ["src/pii_core.py", "src/app_backend.py", "src/app_presenter.py", "src/gradio_app.py",
     "src/zerogpu_backend.py", "configs/zerogpu_model.json", "reports/v2/cpu_tuned_report.json",
     "src/ettin_core.py", "src/ettin_policy.py", "src/ettin_backend.py", "src/deployment_app.py",
+    "src/ettin_process.py", "src/ettin_worker.py",
     "configs/ettin_deployment.json", "reports/ettin/deployment_selection_report.json"]
 
 

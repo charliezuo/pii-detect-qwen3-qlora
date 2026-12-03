@@ -2,7 +2,7 @@
 
 A reproducible post-training experiment that adapts **Qwen3-1.7B** to extract five entity types from English messages: **PERSON, EMAIL, ADDRESS, Canadian SIN, and DRIVER_LICENSE**. The model generates exact-text JSON entities; the application parser locates and masks every exact occurrence.
 
-The project also fully fine-tunes **Ettin-68M** as a native token classifier. Its prepared deployment applies the approved SIN policy on CPU, with Qwen retained as a comparison. [Ettin deployment and private model export](docs/ettin_deployment.md).
+The project also fully fine-tunes **Ettin-68M** as a native token classifier. Its deployed application applies the approved SIN policy on CPU, with Qwen retained as a comparison. [Ettin deployment and private model export](docs/ettin_deployment.md).
 
 **[Try the live app on Hugging Face](https://huggingface.co/spaces/mldscz/pii_detect_qwen_qlora)** · [Hosted setup and measured behavior](docs/zerogpu_deployment.md)
 
@@ -12,10 +12,10 @@ The project also fully fine-tunes **Ettin-68M** as a native token classifier. It
 
 - **Use synthetic examples.** Do not submit real personal, sensitive or confidential information. Hosted inputs are processed on Hugging Face infrastructure.
 - **Review every result.** The model can miss PII and produce false positives. Empty detections or valid JSON do not establish that text is free of PII; even a redacted result may still contain sensitive information. Use this as a research demo, not as an automatic privacy safeguard.
-- **Known failures remain.** Address detection is incomplete, and instructions embedded in a message can cause the model to omit SINs. See the [failure analysis](docs/evaluation.md).
+- **Known failures remain.** Qwen has weak address recall and embedded-instruction failures. Ettin missed a SIN near the end of an authored 5 KB probe despite complete token coverage. See [Qwen failure analysis](docs/evaluation.md) and [Ettin deployment checks](docs/ettin_deployment.md#hosted-deployment-smoke).
 - **Detection is not verification.** The app does not establish whether a SIN or licence number is valid, an address exists, or an email is trustworthy or free of phishing risk.
-- **Free-host latency varies.** ZeroGPU queues, allocation, sleep and daily quotas affect availability. End-to-end responses can take tens of seconds even when GPU computation takes less than one second. See the [observed timings and limitations](docs/zerogpu_deployment.md#observed-hosted-smoke-results).
-- **Keep benchmark scope clear.** The scores below come from the CPU Q8 evaluation. The live app uses BF16 GPU inference and has generated smoke checks, not a full matched GPU benchmark or production load test.
+- **Free-host latency varies.** Ettin serves CPU requests without GPU allocation. Its warm short smoke requests took about 0.4 seconds end to end; cold loading takes longer. Qwen still uses ZeroGPU queues/allocation/quotas. These are diagnostic observations, not production latency guarantees. [Ettin timings](docs/ettin_deployment.md#hosted-deployment-smoke) · [Qwen timings](docs/zerogpu_deployment.md#observed-hosted-smoke-results).
+- **Keep benchmark scope clear.** Qwen scores below come from CPU Q8 evaluation; its live comparison uses BF16 GPU inference. Ettin selection scores use cached Colab GPU predictions plus policy. The deployed CPU pipeline has authored smoke checks, not a full matched CPU benchmark or production load test.
 
 ## Current status
 
@@ -23,9 +23,9 @@ The project also fully fine-tunes **Ettin-68M** as a native token classifier. It
 - The downloaded training folder contained **46/240 development generations**. Those partial results are labeled as partial; the folder does not establish why the remaining files were missing.
 - A separate local CPU evaluation completed **all 360 frozen test messages plus 20 authored challenge cases** using the saved adapter.
 - The **Gradio ZeroGPU app is deployed on Hugging Face**, with the adapter stored in a private model repository. See [hosted setup and smoke results](docs/zerogpu_deployment.md). A separate [local CPU app](docs/huggingface_deployment.md) remains available.
-- **Ettin CPU + SIN policy is implemented locally; publication awaits the verified Drive-only run_2 weights.** The live Space still uses Qwen. [Export notebook](notebooks/05_export_ettin_deployment.ipynb) · [deployment guide](docs/ettin_deployment.md).
+- **Ettin CPU + the approved SIN policy is deployed as the default detector.** Qwen remains a ZeroGPU comparison. The trained files are verified and stored privately; the CPU worker is isolated from the GPU process. [Export notebook](notebooks/05_export_ettin_deployment.ipynb) · [deployment guide](docs/ettin_deployment.md).
 
-## Measured v2 results
+## Measured Qwen v2 results
 
 Raw model outputs, strict exact-label-and-span scoring; invalid outputs receive no extraction/redaction credit.
 
@@ -55,7 +55,7 @@ V2 `run_2` completed in **21.3 minutes on T4**, reaching **94.0% HF selection F1
 
 The completed **[Canadian precision notebook](notebooks/04_ettin_canadian_precision.ipynb)** selected the original run_2 weights plus `assemble_negative_context`; calibration did not update weights. On the inspected generated short selection, precision improved to **98.89%**, recall to **99.07%**, and clean-message false alarms fell from **29/90 to 0/90**. Five of 270 PII-containing messages still leaked some PII. These are cached GPU predictions plus policy, not CPU deployment measurements or real-world guarantees. [Precision guide](docs/ettin_canadian_precision.md) · [deployment evidence](reports/ettin/deployment_selection_report.json).
 
-The prepared app makes this policy mandatory for Ettin, preserves native occurrence offsets, and withholds redacted output for unresolved SIN review. Export the complete private weights using [notebook 05](notebooks/05_export_ettin_deployment.ipynb) in a Colab CPU runtime. [Deployment steps and limits](docs/ettin_deployment.md). The 868-message final holdout remains reserved.
+The deployed app makes this policy mandatory for Ettin, preserves native occurrence offsets, and withholds redacted output for unresolved SIN review. Export the complete private weights using [notebook 05](notebooks/05_export_ettin_deployment.ipynb) in a Colab CPU runtime. [Deployment steps and limits](docs/ettin_deployment.md). The 868-message final holdout remains reserved.
 
 ## Repository layout
 
@@ -75,7 +75,7 @@ Dockerfile                           pinned CPU runtime for Hugging Face Spaces
 
 ## Gradio app
 
-The interface includes generated examples, highlighted entities, exact spans, redacted text, raw-output inspection, and evaluation/model-detail tabs. The prepared combined app defaults to Ettin on CPU when configured and offers Qwen as a comparison. Qwen uses the evaluated Q8/F32 GGUF setup locally and BF16/PEFT in the hosted ZeroGPU app. Qwen retains its fixed prompt and strict parser; Ettin uses native offsets and its fixed SIN policy. Missing model configuration disables the affected detector.
+The interface includes generated examples, highlighted entities, exact spans, redacted text, raw-output inspection, and evaluation/model-detail tabs. The combined app defaults to Ettin on CPU when configured and offers Qwen as a comparison. Qwen uses the evaluated Q8/F32 GGUF setup locally and BF16/PEFT in the hosted ZeroGPU app. Qwen retains its fixed prompt and strict parser; Ettin uses native offsets and its fixed SIN policy. Missing model configuration disables the affected detector.
 
 To run the local CPU interface:
 

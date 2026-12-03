@@ -9,12 +9,12 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 from app_backend import CpuEngine
 from deployment_app import build_app, launch_options, private_paths
-from ettin_backend import EttinEngine
+from ettin_process import CpuWorkerEngine
 
 
 def main():
     engine = CpuEngine()
-    ettin = EttinEngine()
+    ettin = CpuWorkerEngine()
     engines = {"ettin": ettin, "qwen": engine}
     def shutdown(*_):
         engine.close()

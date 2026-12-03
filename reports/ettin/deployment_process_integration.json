@@ -1,0 +1,24 @@
+{
+  "parent_torch_imported": false,
+  "owned_child_closed": true,
+  "cases": [
+    {
+      "case": "all_five",
+      "status": "entities_detected",
+      "windows": 1,
+      "request_seconds": 27.508
+    },
+    {
+      "case": "review",
+      "status": "needs_review",
+      "windows": 1,
+      "request_seconds": 0.689
+    },
+    {
+      "case": "long_tail",
+      "status": "no_entities_detected",
+      "windows": 2,
+      "request_seconds": 4.532
+    }
+  ]
+}
